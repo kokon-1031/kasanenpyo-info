@@ -1,0 +1,149 @@
+{
+  "W01": {
+    "name": "世界の地震",
+    "source": "USGS",
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
+    "license": "米国政府の公開データ",
+    "method": "月曜0時UTCから取得までのM4.5以上。速報のため後日変動します。"
+  },
+  "W02": {
+    "name": "通信障害",
+    "source": "Cloudflare Radar",
+    "url": "https://developers.cloudflare.com/radar/investigate/outages/",
+    "license": "CC BY-NC 4.0",
+    "method": "今週開始した障害の記録。通信全体の障害を網羅する値ではありません。"
+  },
+  "W03": {
+    "name": "学術誌論文の新規登録",
+    "source": "Crossref",
+    "url": "https://api.crossref.org/types/journal-article/works",
+    "license": "書誌メタデータの件数",
+    "method": "発行日と区別して初回登録日を集計します。"
+  },
+  "W04": {
+    "name": "脆弱性情報の公開",
+    "source": "GitHub Advisory Database",
+    "url": "https://api.github.com/advisories",
+    "license": "CC BY 4.0",
+    "method": "GitHubが審査した公開アドバイザリの今週の件数。内容は配信しません。"
+  },
+  "W05": {
+    "name": "米国の食品リコール",
+    "source": "openFDA",
+    "url": "https://api.fda.gov/food/enforcement.json",
+    "license": "CC0",
+    "method": "最新の週報のイベントIDを重複除去しました。"
+  },
+  "J01": {
+    "name": "国内の最高・最低気温",
+    "source": "気象庁",
+    "url": "https://www.data.jma.go.jp/stats/data/mdrr/rank_daily/index.html",
+    "license": "公共データ利用規約",
+    "method": "当日更新時点の速報値。同率のときは掲載順の先頭を表示。"
+  },
+  "J02": {
+    "name": "野菜の小売価格",
+    "source": "農林水産省",
+    "url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/h22index.html",
+    "license": "公共データ利用規約",
+    "method": "調査週の全国平均価格を前週と比較。"
+  },
+  "J03": {
+    "name": "レギュラーガソリン",
+    "source": "資源エネルギー庁",
+    "url": "https://nenryo-teigakuhikisage.go.jp/current_graph.pdf",
+    "license": "公共データ利用規約",
+    "method": "「ガソリン全国平均価格の推移」の公表値から全国平均と前週差を抽出。"
+  },
+  "J04": {
+    "name": "新規の法人番号指定",
+    "source": "国税庁",
+    "url": "https://www.houjin-bangou.nta.go.jp/pc/download/sabun/index.html",
+    "license": "法人番号公表サイト",
+    "method": "差分データの新規指定。訂正・変更・閉鎖を除外。"
+  },
+  "J05": {
+    "name": "刑法犯の認知件数",
+    "source": "警察庁・e-Stat",
+    "url": "https://www.npa.go.jp/publications/statistics/sousa/statistics.html",
+    "license": "公共データ利用規約",
+    "method": "公表済み期間の累計と前年同期比。発生総数を推計しません。"
+  },
+  "J06": {
+    "name": "新しく読める作品",
+    "source": "青空文庫",
+    "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip",
+    "license": "公開目録を集計",
+    "method": "今週の初公開作品を作品IDで集計。本文は含みません。"
+  },
+  "J07": {
+    "name": "季節の観測",
+    "source": "気象庁・消防庁・厚生労働省",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou01/houdou.html",
+    "license": "公共データ利用規約",
+    "method": "春は桜、夏は熱中症の救急搬送、秋は黄葉と紅葉、冬はインフルエンザ。"
+  },
+  "T01": {
+    "name": "ゲームの初発売",
+    "source": "Wikidata",
+    "url": "https://query.wikidata.org/sparql",
+    "license": "CC0",
+    "method": "公開日の精度が日単位で、登録されている最も早い発売日が今週のQ7889。"
+  },
+  "T02": {
+    "name": "映画の初公開",
+    "source": "Wikidata",
+    "url": "https://query.wikidata.org/sparql",
+    "license": "CC0",
+    "method": "公開日の精度が日単位で、登録されている最も早い公開日が今週のQ11424。"
+  },
+  "T03": {
+    "name": "日本語版の注目記事",
+    "source": "Wikimedia Analytics",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ja.wikipedia.org/all-access/",
+    "license": "Wikimedia集計データ",
+    "method": "UTCの前日に最も読まれた記事。閲覧者の国は問いません。"
+  },
+  "C01": {
+    "name": "代表都市の最高気温",
+    "source": "気象庁 ClimatView",
+    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/",
+    "license": "公共データ利用規約",
+    "method": "各都市の指定観測点。日付は気象庁の集計日。近郊空港を含み、国全体の最高気温とは区別します。"
+  },
+  "C02": {
+    "name": "昼の長さ",
+    "source": "ワールド内計算",
+    "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+    "license": "独自計算",
+    "method": "日出没高度−0.833度を基準に概算。地形を考慮しません。"
+  },
+  "C03": {
+    "name": "国別の通信障害",
+    "source": "Cloudflare Radar",
+    "url": "https://developers.cloudflare.com/radar/investigate/outages/",
+    "license": "CC BY-NC 4.0",
+    "method": "各国に関連する今週開始の記録。同じ障害が複数の国に関係する場合があります。"
+  },
+  "C04": {
+    "name": "スマホ通信の割合",
+    "source": "Cloudflare Radar",
+    "url": "https://developers.cloudflare.com/radar/investigate/http-requests/",
+    "license": "CC BY-NC 4.0",
+    "method": "観測されたHTTPリクエストに占めるモバイル端末の割合。所有率とは異なります。"
+  },
+  "C05": {
+    "name": "各国で読まれた記事",
+    "source": "Wikimedia Analytics",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/",
+    "license": "Wikimedia集計データ",
+    "method": "前日UTCの国別上位Wikipedia記事。言語を限定せず、原題を使います。"
+  },
+  "C06": {
+    "name": "出生数",
+    "source": "国連 UNdata",
+    "url": "https://data.un.org/Data.aspx?d=POP",
+    "license": "UNdata 利用条件",
+    "method": "同じ発生年の男女計のみ。完備した確定数と暫定数を含み、推計や登録年別の数は除きます。"
+  }
+}

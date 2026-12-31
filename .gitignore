@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/build.py
+!/fetch.py
+!/sources_extra.py
+!/test_feed.py
+!/requirements.txt
+!/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/board.yml
+!/docs/
+!/docs/index.html
+!/docs/sources.json
+!/docs/info.json

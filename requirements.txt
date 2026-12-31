@@ -1,0 +1,5 @@
+requests>=2.32.5,<3
+beautifulsoup4>=4.13,<5
+openpyxl>=3.1.5,<4
+pypdf>=6.10,<8
+defusedxml==0.7.1

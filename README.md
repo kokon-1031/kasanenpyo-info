@@ -1,0 +1,38 @@
+# 重ねんぴょう　情報掲示板
+
+[掲示板](https://kokon-1031.github.io/kasanenpyo-info/) ・ [配信用JSON](https://kokon-1031.github.io/kasanenpyo-info/info.json) ・ [出典と集計条件](docs/sources.json)
+
+世界、日本、文化、16か国の公開統計から日々の話題を探せる、非商用の掲示板です。各機関の資料は集計・抽出し、本文、個別の法人情報、個別の脆弱性情報は収録しません。各機関による公式配信ではありません。
+
+## 集計
+Python 3.12 と requirements.txt を使います。ローカルでは python -m unittest の後に python build.py を実行します。手動更新は GitHub Actions の「Build and publish the information board」から行えます。定期処理は毎日 05:23 UTC を予定しています。GitHub 側の混雑で実行が遅れたり、長期間リポジトリに活動がないとスケジュールが停止する場合があります。
+
+- 週は月曜開始。期間は各資料の tz に従います。取得日と公表日、集計対象期間を区別します。
+- 初回公開に使う docs/info.json は実測の初期スナップショットです。日々の更新結果は Pages で公開します。リポジトリには日々のデータをコミットしません。
+- 各実行で公開済みの JSON と初期値を照合し、取得エラーを起こした項目は前回値と取得時刻を保持します。全取得失敗時は更新を止めます。
+- Cloudflare Radar のみ読み取り用の Actions シークレット CLOUDFLARE_RADAR_TOKEN が必要です。未設定なら W02・C03・C04 は欠測か前回値になります。トークンはファイルに書かないでください。
+- 天体の運動、日出没などの計算項目は、この配信の対象外です。
+
+## JSON schema 1
+
+generated は掲示板の生成時刻（UTC）。items の各キーは sources.json と対応します。v は主な値、unit は単位、period / from / to / tz は対象期間、release は公表日が特定できた場合の値、asof は最終取得成功日時。quality、note、detail に速報・対象範囲などを補います。空欄は 0 ではありません。
+
+| state | 意味 |
+|---|---|
+| ok | 公表資料から抽出・集計 |
+| partial | 一部の国が欠測、または最新週の目録が未確認 |
+| stale | 取得失敗などで前回分を維持 |
+| missing | 有効な値がまだない |
+
+国別の bins は codes、countries、cities と同じ順で16要素、欠測は null。columnUnit が列の単位です。W01 のみ地震規模の5区分で labels と対応します。クライアントはアクセスのたびに情報元へ直接問い合わせる必要がありません。
+
+## 出典と利用上の注意
+
+[各項目の出典一覧](docs/sources.json)にある機関のデータを重ねんぴょう側で集計・加工しました。元データについて一括の再利用許諾はありません。
+
+- W02・C03・C04 は [Cloudflare Radar](https://radar.cloudflare.com/) の観測結果から件数と割合を集計。[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) に従い非商用利用に限定します。
+- W04 は [GitHub Advisory Database](https://github.com/advisories) の件数を集計。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- [UNdata](https://data.un.org/Host.aspx?Content=UNdataUse) の人口動態表から同一年の出生数を抽出。登録年基準や推計値は除き、暫定数は注記しています。
+- 気象庁、農林水産省、資源エネルギー庁、国税庁、警察庁・e-Stat、厚生労働省、消防庁の公表値を抜粋・再集計。個別の外国機関の資料や図表は掲載しません。季節の参照先は [気象庁の生物季節観測](https://www.data.jma.go.jp/sakura/data/)、[消防庁の搬送状況](https://www.fdma.go.jp/disaster/heatstroke/post3.html)、[厚生労働省の週報](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou01/houdou.html) です。
+- [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) と [Wikimedia Analytics](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) を使用。発売・公開本数は登録範囲に限られます。記事の閲覧順位は国別と言語版別を区別します。
+- USGS、Crossref、openFDA、青空文庫についてもリンク先の条件を確認してください。速報・掲載数は過去に遡って訂正されることがあります。

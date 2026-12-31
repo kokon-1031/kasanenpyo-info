@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>世界のいま｜重ねんぴょう 情報掲示板</title>
+<style>
+:root{--ink:#f2f6fa;--muted:#a4b7c8;--edge:#284054;--bright:#59e1c1;background:#0b1722;color:var(--ink);font:15px/1.6 system-ui,'Yu Gothic',sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{max-width:1420px;margin:auto;padding:2rem 4vw 4rem}header,h2,.byline,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:1.2rem}figure,p,h1,h3{margin:0}h1{font-size:clamp(1.6rem,4vw,2.15rem);letter-spacing:.08em}h2{font-size:1.25rem;margin:2rem 0 .65rem}h2:before{content:'';width:.38rem;height:1.1em;background:var(--accent)}h3{font-size:1rem;font-weight:600}.byline{justify-content:space-between}.tag{font-size:.79rem;color:var(--accent)}.warn{color:#ffd591}
+header small{color:var(--bright);letter-spacing:.11em}small,time,footer,summary,.code{color:var(--muted);font-size:.85rem}nav a{padding:5px 12px;text-decoration:none;border:1px solid var(--edge);border-radius:6px}a{color:#95d6ff;text-underline-offset:4px}a:hover,summary:hover{color:#fff}a:focus-visible,summary:focus-visible{outline:2px solid var(--bright)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:10px}article,.tablewrap,.record{border:1px solid var(--edge);background:#112332;border-radius:9px;overflow:hidden}article,.record{display:flex;flex-direction:column;padding:16px;gap:.3rem}.value{color:var(--accent);font-size:1.7rem;font-weight:600;letter-spacing:.02em;overflow-wrap:anywhere}.value small{color:var(--accent);margin-left:.4em;font-size:1rem}p{overflow-wrap:anywhere}time{margin-top:auto;padding-top:12px}summary{cursor:pointer}details{border-top:1px solid var(--edge);padding-top:7px}details p{font-size:.87rem;color:#bfd0de;margin-top:.4rem}
+.scale{display:flex;height:6px;background:#25394b;border-radius:4px;overflow:hidden;margin:.5rem 0}figure small{display:inline-block;margin-right:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}th,td{padding:.58rem 1rem}tr{border-bottom:1px solid #233949}tr:hover{background:#193449}th{color:#9ed3ef;font-weight:500;background:#13283a}th:first-child{position:sticky;left:0;text-align:left}td:nth-child(2),td:nth-child(6){text-align:left}.country{font-size:.75rem;color:var(--muted);display:inline-block;width:30px}#sources{margin-top:10px}footer{border-top:1px solid var(--edge);margin-top:2.2rem;padding-top:1.2rem}footer p{margin-bottom:.5rem}
+</style></head>
+<body><header><div><small>重ねんぴょう　/　情報掲示板</small><h1>世界のいま</h1><p id="status" role="status">集計を読み込んでいます</p></div><nav><a href="#W">世界</a><a href="#J">日本</a><a href="#T">文化</a><a href="#C">16か国</a><a href="info.json">JSON ↗</a></nav></header>
+<main id="wall"></main>
+<footer><p>各機関の公開資料をもとに、重ねんぴょうが独自に集計・抜粋しました。日付は各資料の対象期間です。更新に失敗すると前回取得分をそのまま表示します。欠測は「—」で表します。</p>
+<p>通信障害・モバイル通信の出典は <a href="https://radar.cloudflare.com/">Cloudflare Radar</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>、非商用限定）、脆弱性情報の件数は <a href="https://github.com/advisories">GitHub Advisory Database</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）です。出生数は <a href="https://data.un.org/Host.aspx?Content=UNdataUse">国連統計部 UNdata</a> から抽出しています。</p>
+<a href="sources.json">全出典</a>　<a href="https://github.com/kokon-1031/kasanenpyo-info">集計方法</a>　<a href="https://kasanenpyo.com/">重ねんぴょう</a></footer>
+<script>
+'use strict'
+function el(parent,tag,value,cls){const node=document.createElement(tag); if(value!=null)node.textContent=value; if(cls)node.className=cls; parent.append(node); return node}
+const labels={ok:'',partial:'一部のみ',stale:'前回取得分',missing:'欠測'}
+const fmt=x=>x==null?'—':typeof x==='number'?x.toLocaleString('ja-JP'):x
+const when=r=>!r.from?'対象期間なし':r.from+(r.to===r.from?'':' ～ '+r.to)+' '+r.tz
+const stamp=t=>new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'})+' JST'
+function draw([data,sources]){
+ const wall=document.querySelector('#wall')
+ document.querySelector('#status').textContent='集計日時　'+stamp(data.generated)
+ function detail(box,r,s){
+  el(box,'time',when(r))
+  const meta=el(box,'details');el(meta,'summary',s.source+'　／　集計方法')
+  el(meta,'p',s.method);if(r.asof)el(meta,'p','取得 '+stamp(r.asof))
+  el(meta,'a',s.license+' ↗').href=s.url
+ }
+ for(const [k,name,c] of [['W','世界','#69e1c5'],['J','日本','#ffcb83'],['T','文化と作品','#c6b4ff'],['C','16か国の比較','#8fcdff']]){
+   const sec=el(wall,'section'); sec.style.setProperty('--accent',c);sec.id=k;el(sec,'h2',name)
+   const keys=Object.keys(data.items).filter(id=>id.startsWith(k))
+   if(k==='C'){
+     const table=el(el(sec,'div',null,'tablewrap'),'table'),head=el(el(table,'thead'),'tr')
+     for(const h of ['国','代表都市','最高気温 ℃','通信障害 件','モバイル %','注目記事','出生数 人'])el(head,'th',h)
+     const body=el(table,'tbody')
+     data.codes.forEach((code,i)=>{
+       const tr=el(body,'tr'),th=el(tr,'th');el(th,'span',code,'country');th.append(data.countries[i]);el(tr,'td',data.cities[i])
+       for(const id of keys)el(tr,'td',fmt(data.items[id].bins?.[i]))
+     })
+   }
+   const grid=el(sec,'div',null,'grid'); if(k==='C')grid.id='sources'
+   for(const id of keys){
+     const r=data.items[id],s=sources[id],a=el(grid,'article'),row=el(a,'div',null,'byline')
+     el(row,'h3',s.name);el(row,'span',labels[r.state]||r.quality,r.state==='ok'?'tag':'tag warn')
+     const v=el(a,'div',fmt(r.v),'value');el(v,'small',r.unit)
+     el(a,'p',r.note)
+     if(r.detail&&!(r.note||'').includes(r.detail))el(a,'small',r.detail)
+     if(id==='W01'&&r.bins){
+       const f=el(a,'figure'),line=el(f,'div',null,'scale')
+       r.bins.forEach((x,i)=>{
+         const col=['#91dbc9','#52b8eb','#f3d16f','#fa9e71','#ec8181'][i],bar=el(line,'i')
+         bar.style.background=col;bar.style.flex=x
+         const label=el(f,'small','M'+r.labels[i]+'  '+x+'件');label.style.color=col
+       })
+     }
+     detail(a,r,s)
+   }
+ }
+}
+Promise.all(['info.json','sources.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error();return r.json()}))).then(draw).catch(()=>document.querySelector('#status').textContent='現在、集計を読み込めません。しばらくしてから再度お試しください。')
+</script></body></html>
