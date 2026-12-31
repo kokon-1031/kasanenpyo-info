@@ -12,9 +12,22 @@ header small{color:var(--bright);letter-spacing:.11em}small,time,footer,summary,
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:10px}article,.tablewrap,.record{border:1px solid var(--edge);background:#112332;border-radius:9px;overflow:hidden}article,.record{display:flex;flex-direction:column;padding:16px;gap:.3rem}.value{color:var(--accent);font-size:1.7rem;font-weight:600;letter-spacing:.02em;overflow-wrap:anywhere}.value small{color:var(--accent);margin-left:.4em;font-size:1rem}p{overflow-wrap:anywhere}time{margin-top:auto;padding-top:12px}summary{cursor:pointer}details{border-top:1px solid var(--edge);padding-top:7px}details p{font-size:.87rem;color:#bfd0de;margin-top:.4rem}
 .scale{display:flex;height:6px;background:#25394b;border-radius:4px;overflow:hidden;margin:.5rem 0}figure small{display:inline-block;margin-right:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}th,td{padding:.58rem 1rem}tr{border-bottom:1px solid #233949}tr:hover{background:#193449}th{color:#9ed3ef;font-weight:500;background:#13283a}th:first-child{position:sticky;left:0;text-align:left}td:nth-child(2),td:nth-child(8){text-align:left}.country{font-size:.75rem;color:var(--muted);display:inline-block;width:30px}#sources{margin-top:10px}footer{border-top:1px solid var(--edge);margin-top:2.2rem;padding-top:1.2rem}footer p{margin-bottom:.5rem}
 thead th{font-size:.9rem;text-align:center;white-space:pre-line;line-height:1.45}thead th time{display:block;font-size:.72rem;padding-top:.22rem;color:#a6c9d8}td,th{padding:.58rem .72rem}td:nth-child(8){max-width:18rem;white-space:normal;overflow-wrap:anywhere}td:nth-child(7){min-width:110px}.meter{height:4px;background:#25435c;margin-top:.35rem}.meter i{display:block;height:100%;background:#6cd4de}td:nth-child(3){color:#ffcb83}td:nth-child(4){color:#93cdff}td:nth-child(5){color:#69e1c5}
+article{padding:0}.tile{font:inherit;background:none;border:0;color:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px;width:100%;height:100%;text-align:left;align-content:start}
+.tile:hover,.tile:focus-visible,#detail button:hover{background:#1b384b}.tile:focus-visible,dialog button:focus-visible{outline:2px solid var(--bright);outline-offset:-2px}
+.metric{font-weight:600;overflow-wrap:anywhere}.numbers{display:flex;gap:3px 14px;flex-wrap:wrap}.numbers small{font-size:.76rem}
+#W article:first-child,#T article:nth-child(3){grid-column:span 2}.scale{margin:6px 0 1px;height:.55rem}td{padding:0}td:nth-child(2){padding:0 .5rem}
+td .tile{text-align:center;padding:.5rem .6rem;gap:0}td .metric{color:#b4cada;font-size:.75rem;font-weight:500}td .value{font-size:1.1rem;color:inherit}td .source{font-size:.72rem}
+th:first-child{z-index:2}thead th:first-child{z-index:3}thead th{position:sticky;top:0;z-index:1}.tablewrap{max-height:81vh}
+td:nth-child(8){min-width:16rem}td:nth-child(8) .value{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;font-size:.95rem}
+#detail{--accent:var(--bright);width:min(94vw,635px);padding:0;max-height:88vh;border:1px solid #537896;border-radius:12px;background:#102535;color:var(--ink)}
+#detail::backdrop{background:#030c15ad}#detail>div{padding:1.35rem}#detail button{float:right;padding:.44rem 1rem;color:var(--ink);background:#214660;border:0;border-radius:5px;font:inherit;cursor:pointer}
+#detail h3{margin-right:6rem;margin-bottom:12px;font-size:1.22rem}#detail p{margin:.65rem auto}#detail .method{border-block:1px solid #2e495f;padding:1rem 0}
+@media(max-width:800px){#W article:first-child,#T article:nth-child(3){grid-column:auto}.grid{grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr))}}
+@media(min-width:801px){.grid{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));grid-auto-flow:dense}}
 </style></head>
 <body><header><div><small>重ねんぴょう　/　情報掲示板</small><h1>世界のいま</h1><p id="status" role="status">集計を読み込んでいます</p></div><nav><a href="#W">世界</a><a href="#J">日本</a><a href="#T">文化</a><a href="#C">16か国</a><a href="info.json">JSON ↗</a></nav></header>
 <main id="wall"></main>
+<dialog id="detail" aria-labelledby="headline"><div><button type="button" autofocus>閉じる</button><div id="info"></div></div></dialog>
 <footer><p>各機関の公開資料をもとに、重ねんぴょうが独自に集計・抜粋しました。日付は各資料の対象期間です。更新に失敗すると前回取得分をそのまま表示します。欠測は「—」で表します。</p>
 <p>通信障害・モバイル通信の出典は <a href="https://radar.cloudflare.com/">Cloudflare Radar</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>、非商用限定）、脆弱性情報の件数は <a href="https://github.com/advisories">GitHub Advisory Database</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）です。出生数・死亡数は <a href="https://data.un.org/Host.aspx?Content=UNdataUse">国連統計部 UNdata</a> から抽出しています。</p>
 <a href="sources.json">全出典</a>　<a href="https://github.com/kokon-1031/kasanenpyo-info">集計方法</a>　<a href="https://kasanenpyo.com/">重ねんぴょう</a></footer>
@@ -57,12 +70,69 @@ const daylight=(lat)=>{
 const stamp=t=>new Date(t).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'medium',timeStyle:'short'})+' JST'
 function draw([data,sources]){
  const wall=document.querySelector('#wall')
- document.querySelector('#status').textContent='集計日時　'+stamp(data.generated)
- function detail(box,r,s){
-  el(box,'time',when(r))
-  const meta=el(box,'details');el(meta,'summary',s.source+'　／　集計方法')
-  el(meta,'p',s.method);if(r.asof)el(meta,'p','取得 '+stamp(r.asof))
-  el(meta,'a',s.license+' ↗').href=s.url
+ document.querySelector('#status').textContent='集計日時　'+stamp(data.generated)+'　／　項目を選ぶと詳細と出典を表示します'
+ const dlg=document.querySelector('#detail'),main=document.querySelector('#info')
+ const short={C01:'気象庁',C07:'気象庁',C03:'Cloudflare',C04:'Cloudflare',C05:'Wikimedia',C06:'UNdata',C08:'UNdata',C02:'NOAA式',T03:'Wikimedia',T06:'Wikimedia',W04:'GitHub',W07:'NASA / JPL',W09:'NOAA',W11:'USGS'}
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close())
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
+ function indicator(parent,id,r,value,region=''){
+    let s=sources[id]
+    const {quality='',state}=r
+    let prefix=relative(r)
+    if(!r.from)prefix=({W02:'今週',C03:'今月',C04:'直近7日間'})[id]||'最新分'
+    else if(r.period==='yearToDate')prefix=r.from.slice(0,4)+'年1～'+Number(r.to.slice(5,7))+'月'
+    else if(r.period==='season')prefix=r.from.slice(0,4)+'年'
+    else if(!prefix||prefix==='7日間')prefix=r.from+(r.to===r.from?'':'～'+r.to)
+    if(state==='stale')prefix='前回 '+prefix
+    let title=prefix+'の'+( {W01:'世界の地震 M4.5以上',W02:'ネット障害件数',J02:'野菜の値上がり（前週比）',T03:'Wikipediaの注目記事',C03:'ネット障害件数',C01:'最高気温',C07:'最低気温'}[id]||s.name)
+    if(id==='J07'&&quality){
+      title=prefix+'の'+quality.replace('熱中症・速報','熱中症の救急搬送')
+      if(quality.startsWith('熱中症'))s={...s,source:'消防庁',url:'https://www.fdma.go.jp/disaster/heatstroke/post3.html'}
+      else if(quality==='インフルエンザ')s={...s,source:'厚生労働省'}
+      else s={...s,source:'気象庁',url:'https://www.data.jma.go.jp/sakura/'}
+    }
+    if(id==='T01'||id==='T02'){
+      const terms=id==='T01'?['発売されるゲーム','発売済みのゲーム']:['公開される映画','公開済みの映画']
+      title=prefix+terms[quality==='予定を含む'||!r.from?0:1]
+    }
+    const button=el(parent,'button',null,'tile')
+    button.type='button'
+    button.setAttribute('aria-haspopup','dialog')
+    const subtitle=short[id]||s.source
+    el(button,'span',title,'metric')
+    el(button,'strong',value,'value')
+    el(button,'small',subtitle,'source')
+    if(region)button.setAttribute('aria-label',[region,title,value,subtitle].join('　'))
+    if(id==='W01'&&r.bins?.some(x=>x>0)){
+       const bar=el(button,'span',null,'scale')
+       const counts=el(button,'span',null,'numbers')
+       r.bins.forEach((x,i)=>{
+         if(x<=0)return
+         const col=['#69e1c5','#61b4ff','#f3d16f','#fa9e71','#ec8181'][i]
+         const piece=el(bar,'i')
+         piece.style.background=col;piece.style.flex=x+' 1 0%'
+         el(counts,'small','M'+r.labels[i]+' '+x+'件').style.color=col
+       })
+    }
+    button.addEventListener('click',()=>{
+      main.replaceChildren()
+      const h=el(main,'h3',region+title)
+      h.id='headline'
+      el(main,'strong',value,'value')
+      el(main,'p',[when(r),quality,labels[state]].filter(Boolean).join('　'),'warn')
+      if(state==='missing'||value==='—')el(main,'p','値を取得できませんでした。0件とは限りません。')
+      if(id==='W01'&&r.bins)el(main,'p',r.bins.flatMap((x,i)=>x>0?['M'+r.labels[i]+' '+x+'件']:[]).join('　'))
+      if(r.note&&id!=='T03')el(main,'p',r.note)
+      if(r.detail&&!(r.note||'').includes(r.detail))el(main,'p',r.detail)
+      el(main,'p',s.method,'method')
+      const url=new URL(s.url)
+      if(['https:','http:'].includes(url.protocol))el(main,'a','出典　'+s.source+' ↗').href=url.href
+      el(main,'p',s.license,'code')
+      if(r.asof)el(main,'time','取得 '+stamp(r.asof))
+      dlg.showModal()
+      dlg.scrollTop=0
+    })
+    return button
  }
  for(const [k,name,c] of [['W','世界','#69e1c5'],['J','日本','#ffcb83'],['T','文化と作品','#c6b4ff'],['C','16か国の比較','#8fcdff']]){
    const sec=el(wall,'section'); sec.style.setProperty('--accent',c);sec.id=k;el(sec,'h2',name)
@@ -82,31 +152,28 @@ function draw([data,sources]){
      data.codes.forEach((code,i)=>{
        const tr=el(body,'tr'),th=el(tr,'th');el(th,'span',code,'country');th.append(data.countries[i]);el(tr,'td',data.cities[i])
        for(const id of columns){
-         if(id==='C02'){el(tr,'td',daylight(lat[i]));continue}
-         const r=data.items[id],v=r.bins?.[i]
+         const hours=id==='C02'
+         const today=dateIso(zoneDay().valueOf())
+         const r=hours?{state:'ok',quality:'概算',period:'day',from:today,to:today,tz:'JST'}:data.items[id]
+         const v=hours?daylight(lat[i]):r.bins?.[i]
          const proviso=['C06','C08'].includes(id)&&v!=null&&r.detail?.includes(code)
-         const td=el(tr,'td',fmt(v)+(proviso?'*':id==='C04'&&v!=null?'%':''))
-         if(id==='C04'&&v!=null)el(el(td,'div',null,'meter'),'i').style.width=v+'%'
+         const unit=({C01:'℃',C07:'℃',C03:'件',C04:'%',C06:'人',C08:'人'})[id]||''
+         const label=fmt(v)+(v!=null?unit:'')+(proviso?'*':'')
+         const region=data.countries[i]+(['C01','C07','C02'].includes(id)?'・'+data.cities[i]:'')+'　'
+         const cell=indicator(el(tr,'td'),id,r,label,region)
+         if(id==='C04'&&v!=null)el(el(cell,'span',null,'meter'),'i').style.width=v+'%'
        }
      })
      el(sec,'p','— は欠測、* は暫定値です。昼の長さは同じ日付を基準にした概算です。モバイル割合はCloudflareが観測したHTTP通信が対象です。')
    }
    const grid=el(sec,'div',null,'grid'); if(k==='C')grid.id='sources'
    for(const id of keys){
-     const r=data.items[id],s=sources[id],a=el(grid,'article'),row=el(a,'div',null,'byline')
-     el(row,'h3',s.name);el(row,'span',labels[r.state]||r.quality,r.state==='ok'?'tag':'tag warn')
-     const v=el(a,'div',fmt(r.v),'value');el(v,'small',r.unit)
-     el(a,'p',r.note)
-     if(r.detail&&!(r.note||'').includes(r.detail))el(a,'small',r.detail)
-     if(id==='W01'&&r.bins){
-       const f=el(a,'figure'),line=el(f,'div',null,'scale')
-       r.bins.forEach((x,i)=>{
-         const col=['#91dbc9','#52b8eb','#f3d16f','#fa9e71','#ec8181'][i],bar=el(line,'i')
-         bar.style.background=col;bar.style.flex=x
-         const label=el(f,'small','M'+r.labels[i]+'  '+x+'件');label.style.color=col
-       })
-     }
-     detail(a,r,s)
+     const r=data.items[id]
+     let value=fmt(r.v)+(r.unit||'')
+     if(id==='T03'&&r.v!=null&&r.note)value=r.note+'　'+value
+     if(r.error==='credentials'&&r.state==='missing')value='配信設定待ち'
+     if(k==='C'&&r.v!=null)value='集計済み '+value
+     indicator(el(grid,'article'),id,r,value)
    }
  }
 }

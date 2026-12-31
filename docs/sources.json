@@ -8,7 +8,7 @@
   },
   "C02": {
     "name": "昼の長さ",
-    "source": "ワールド内計算",
+    "source": "NOAA 太陽位置の計算式",
     "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
     "license": "独自計算",
     "method": "日出没高度−0.833度を基準に概算。地形を考慮しません。"
@@ -158,14 +158,14 @@
     "source": "Wikidata",
     "url": "https://query.wikidata.org/sparql",
     "license": "CC0",
-    "method": "公開日の精度が日単位で、登録されている最も早い発売日が今週のQ7889。"
+    "method": "公開日の精度が日単位で、登録されている最も早い発売日が今週のQ7889。月曜から日曜までの予定も含みます。予定数は取得時点で日付が翌日以降のものです。"
   },
   "T02": {
     "name": "映画の初公開",
     "source": "Wikidata",
     "url": "https://query.wikidata.org/sparql",
     "license": "CC0",
-    "method": "公開日の精度が日単位で、登録されている最も早い公開日が今週のQ11424。"
+    "method": "公開日の精度が日単位で、登録されている最も早い公開日が今週のQ11424。月曜から日曜までの予定も含みます。予定数は取得時点で日付が翌日以降のものです。"
   },
   "T03": {
     "name": "日本語版の注目記事",

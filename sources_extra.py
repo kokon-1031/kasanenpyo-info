@@ -61,10 +61,12 @@ def j07(month=None):
 
 def title_count(key,typ):
     start=week.isoformat()+'T00:00:00Z'
-    until=today.isoformat()+'T23:59:59Z'
-    query=f'''SELECT (COUNT(DISTINCT ?item) AS ?count) WHERE {{
+    sunday=week+dt.timedelta(days=6)
+    until=sunday.isoformat()+'T23:59:59Z'
+    query=f'''SELECT (COUNT(DISTINCT ?item) AS ?count) (COUNT(DISTINCT ?released) AS ?past) WHERE {{
       ?item wdt:P577 ?d . hint:Prior hint:rangeSafe true .
-      FILTER(?d >= "{start}"^^xsd:dateTime && ?d <= "{until}"^^xsd:dateTime && ?d <= NOW())
+      FILTER(?d >= "{start}"^^xsd:dateTime && ?d <= "{until}"^^xsd:dateTime)
+      BIND(IF(?d <= NOW(),?item,1/0) AS ?released)
       ?item wdt:P31 wd:{typ} .
       ?item p:P577/psv:P577 ?val .
       ?val wikibase:timeValue ?d ; wikibase:timePrecision ?prec .
@@ -72,8 +74,12 @@ def title_count(key,typ):
       FILTER NOT EXISTS {{ ?item wdt:P577 ?earlier . FILTER (?earlier < "{start}"^^xsd:dateTime) }}
     }}'''
     resp=obj(key,sources[key]['url']+'?format=json&query='+quote(query))
-    n=int(resp['results']['bindings'][0]['count']['value'])
-    return row(limited(n,0,100000),'作品',week,today,note='Wikidataに日付登録のある作品',detail='国・機種の重複を除いた最初の公開日')
+    counts=resp['results']['bindings'][0]
+    n=limited(int(counts['count']['value']),0,100000)
+    past=limited(int(counts['past']['value']),0,n)
+    return row(n,'作品',week,sunday,quality='予定を含む',
+               note=f'取得日まで {past}作品　以降の予定 {n-past}作品',
+               detail='最初の公開日が今週の登録作品。国・機種の重複を除外。予定は変更されることがあります。')
 def t01():return title_count('T01','Q7889')
 def t02():return title_count('T02','Q11424')
 

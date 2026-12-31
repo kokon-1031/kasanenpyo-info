@@ -7,6 +7,7 @@
 ## 集計
 Python 3.12 と requirements.txt を使います。ローカルでは python -m unittest の後に python build.py を実行します。手動更新は GitHub Actions の「Build and publish the information board」から行えます。定期処理は毎日 05:23 UTC を予定しています。GitHub 側の混雑で実行が遅れたり、長期間リポジトリに活動がないとスケジュールが停止する場合があります。
 
+- 各項目には対象期間と内容、値、出典の順に表示します。比較表の数値を含め、項目を押すと集計方法と元資料が開きます。地震の色帯は規模別の構成比で、0件の区分は省きます。
 - 週は月曜開始。期間は各資料の tz に従います。取得日と公表日、集計対象期間を区別します。
 - 初回公開に使う docs/info.json は実測の初期スナップショットです。日々の更新結果は Pages で公開します。リポジトリには日々のデータをコミットしません。
 - 各実行で公開済みの JSON と初期値を照合し、取得エラーを起こした項目は前回値と取得時刻を保持します。全取得失敗時は更新を止めます。
@@ -34,7 +35,7 @@ generated は掲示板の生成時刻（UTC）。items の各キーは sources.j
 - W04 は [GitHub Advisory Database](https://github.com/advisories) の件数を集計。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - [UNdata](https://data.un.org/Host.aspx?Content=UNdataUse) の人口動態表から同一年の出生数と死亡数をそれぞれ抽出。登録年基準や推計値は除き、暫定数は注記しています。
 - 気象庁、農林水産省、資源エネルギー庁、国税庁、警察庁・e-Stat、厚生労働省、消防庁の公表値を抜粋・再集計。個別の外国機関の資料や図表は掲載しません。季節の参照先は [気象庁の生物季節観測](https://www.data.jma.go.jp/sakura/data/)、[消防庁の搬送状況](https://www.fdma.go.jp/disaster/heatstroke/post3.html)、[厚生労働省の週報](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou01/houdou.html) です。
-- [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) と [Wikimedia Analytics](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) を使用。発売・公開本数は登録範囲に限られます。記事の閲覧順位は国別と言語版別を区別します。
+- [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) と [Wikimedia Analytics](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) を使用。発売・公開本数は登録範囲に限られます。月曜から日曜までの初回発売・公開予定を数え、詳細では取得日以前とそれより後を分けます。記事の閲覧順位は国別と言語版別を区別します。
 - USGS、Crossref、openFDA、青空文庫についてもリンク先の条件を確認してください。速報・掲載数は過去に遡って訂正されることがあります。
 
 - W02 は今週、C03 は今月に始まった障害をUTCで集計し、C04 は前日までの7日間の HTTP リクエストに占めるモバイル割合です。端末の所有率は示しません。
