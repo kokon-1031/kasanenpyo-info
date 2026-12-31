@@ -1,38 +1,59 @@
 {
-  "W01": {
-    "name": "世界の地震",
-    "source": "USGS",
-    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
-    "license": "米国政府の公開データ",
-    "method": "月曜0時UTCから取得までのM4.5以上。速報のため後日変動します。"
+  "C01": {
+    "name": "代表都市の最高気温",
+    "source": "気象庁 ClimatView",
+    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/",
+    "license": "公共データ利用規約",
+    "method": "各都市の指定観測点。日付は気象庁の集計日。近郊空港を含み、国全体の最高気温とは区別します。 東京は日本時間、海外はUTCの計算値。"
   },
-  "W02": {
-    "name": "通信障害",
+  "C02": {
+    "name": "昼の長さ",
+    "source": "ワールド内計算",
+    "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+    "license": "独自計算",
+    "method": "日出没高度−0.833度を基準に概算。地形を考慮しません。"
+  },
+  "C03": {
+    "name": "今月のネット障害件数",
     "source": "Cloudflare Radar",
     "url": "https://developers.cloudflare.com/radar/investigate/outages/",
     "license": "CC BY-NC 4.0",
-    "method": "今週開始した障害の記録。通信全体の障害を網羅する値ではありません。"
+    "method": "各国に関連する今月開始の記録。同じ障害が複数の国に関係する場合があります。"
   },
-  "W03": {
-    "name": "学術誌論文の新規登録",
-    "source": "Crossref",
-    "url": "https://api.crossref.org/types/journal-article/works",
-    "license": "書誌メタデータの件数",
-    "method": "発行日と区別して初回登録日を集計します。"
+  "C04": {
+    "name": "ネット接続のモバイル割合",
+    "source": "Cloudflare Radar",
+    "url": "https://developers.cloudflare.com/radar/investigate/http-requests/",
+    "license": "CC BY-NC 4.0",
+    "method": "観測されたHTTPリクエストに占めるモバイル端末の割合。所有率とは異なります。"
   },
-  "W04": {
-    "name": "脆弱性情報の公開",
-    "source": "GitHub Advisory Database",
-    "url": "https://api.github.com/advisories",
-    "license": "CC BY 4.0",
-    "method": "GitHubが審査した公開アドバイザリの今週の件数。内容は配信しません。"
+  "C05": {
+    "name": "Wikipediaの注目記事",
+    "source": "Wikimedia Analytics",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/",
+    "license": "Wikimedia集計データ",
+    "method": "前日UTCの国別上位Wikipedia記事。言語を限定せず、原題を使います。"
   },
-  "W05": {
-    "name": "米国の食品リコール",
-    "source": "openFDA",
-    "url": "https://api.fda.gov/food/enforcement.json",
-    "license": "CC0",
-    "method": "最新の週報のイベントIDを重複除去しました。"
+  "C06": {
+    "name": "出生数",
+    "source": "国連 UNdata",
+    "url": "https://data.un.org/Data.aspx?d=POP",
+    "license": "UNdata 利用条件",
+    "method": "同じ発生年の男女計のみ。完備した確定数と暫定数を含み、推計や登録年別の数は除きます。"
+  },
+  "C07": {
+    "name": "代表都市の最低気温",
+    "source": "気象庁 ClimatView",
+    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/",
+    "license": "公共データ利用規約",
+    "method": "各都市の指定観測点。日付は気象庁の集計日。近郊空港を含み、国全体の最低気温とは区別します。 東京は日本時間、海外はUTCの計算値。"
+  },
+  "C08": {
+    "name": "死亡数",
+    "source": "国連 UNdata",
+    "url": "https://data.un.org/Data.aspx?d=POP",
+    "license": "UNdata 利用条件",
+    "method": "同じ発生年の男女計のみ。完備した確定数と暫定数を含み、推計や登録年別の数は除きます。"
   },
   "J01": {
     "name": "国内の最高・最低気温",
@@ -83,6 +104,55 @@
     "license": "公共データ利用規約",
     "method": "春は桜、夏は熱中症の救急搬送、秋は黄葉と紅葉、冬はインフルエンザ。"
   },
+  "J08": {
+    "name": "全国の消費者物価",
+    "source": "総務省統計局",
+    "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+    "license": "公共データ利用規約",
+    "method": "総合指数と前年同月比。"
+  },
+  "J09": {
+    "name": "完全失業率",
+    "source": "総務省統計局",
+    "url": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+    "license": "公共データ利用規約",
+    "method": "労働力調査の季節調整済み完全失業率。就業者は原数値。"
+  },
+  "J10": {
+    "name": "日本の人口",
+    "source": "総務省統計局",
+    "url": "https://www.stat.go.jp/data/jinsui/new.html",
+    "license": "公共データ利用規約",
+    "method": "各月1日時点の総人口と前年同月差。公表された概算値。"
+  },
+  "J11": {
+    "name": "1世帯の消費支出",
+    "source": "総務省統計局",
+    "url": "https://www.stat.go.jp/data/kakei/sokuhou/tsuki/index.html",
+    "license": "公共データ利用規約",
+    "method": "家計調査の二人以上の世帯。消費支出は月額。"
+  },
+  "J12": {
+    "name": "日本の輸出・輸入",
+    "source": "財務省貿易統計",
+    "url": "https://www.customs.go.jp/toukei/latest/index.htm",
+    "license": "公共データ利用規約",
+    "method": "通関ベース、月次全国総額。単位を百万円から兆円に換算、端数処理。速報を含みます。"
+  },
+  "J13": {
+    "name": "訪日外客数",
+    "source": "日本政府観光局（JNTO）",
+    "url": "https://www.jnto.go.jp/statistics/data/visitors-statistics/",
+    "license": "出典明記",
+    "method": "国籍・月別ファイルの最新総数。推計値を含みます。"
+  },
+  "J14": {
+    "name": "震度1以上の地震",
+    "source": "気象庁",
+    "url": "https://www.jma.go.jp/bosai/quake/data/list.json",
+    "license": "公共データ利用規約",
+    "method": "前日JSTに日本で震度1以上を観測した地震。震源・震度情報を地震IDで重複除去した独自集計。速報値。"
+  },
   "T01": {
     "name": "ゲームの初発売",
     "source": "Wikidata",
@@ -104,46 +174,95 @@
     "license": "Wikimedia集計データ",
     "method": "UTCの前日に最も読まれた記事。閲覧者の国は問いません。"
   },
-  "C01": {
-    "name": "代表都市の最高気温",
-    "source": "気象庁 ClimatView",
-    "url": "https://www.data.jma.go.jp/cpd/monitor/dailyview/",
-    "license": "公共データ利用規約",
-    "method": "各都市の指定観測点。日付は気象庁の集計日。近郊空港を含み、国全体の最高気温とは区別します。"
+  "T06": {
+    "name": "日本語版の新規ページ",
+    "source": "Wikimedia Analytics",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/edited-pages/new/ja.wikipedia.org/all-editor-types/content/daily/",
+    "license": "Wikimedia集計データ",
+    "method": "日本語版Wikipediaで新設されたコンテンツページの1か月合計。UTCの日次値を全日取得できる直近月。"
   },
-  "C02": {
-    "name": "昼の長さ",
-    "source": "ワールド内計算",
-    "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
-    "license": "独自計算",
-    "method": "日出没高度−0.833度を基準に概算。地形を考慮しません。"
+  "W01": {
+    "name": "世界の地震",
+    "source": "USGS",
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
+    "license": "米国政府の公開データ",
+    "method": "月曜0時UTCから取得までのM4.5以上。速報のため後日変動します。"
   },
-  "C03": {
-    "name": "国別の通信障害",
+  "W02": {
+    "name": "通信障害",
     "source": "Cloudflare Radar",
     "url": "https://developers.cloudflare.com/radar/investigate/outages/",
     "license": "CC BY-NC 4.0",
-    "method": "各国に関連する今週開始の記録。同じ障害が複数の国に関係する場合があります。"
+    "method": "今週開始した障害の記録。通信全体の障害を網羅する値ではありません。"
   },
-  "C04": {
-    "name": "スマホ通信の割合",
-    "source": "Cloudflare Radar",
-    "url": "https://developers.cloudflare.com/radar/investigate/http-requests/",
-    "license": "CC BY-NC 4.0",
-    "method": "観測されたHTTPリクエストに占めるモバイル端末の割合。所有率とは異なります。"
+  "W03": {
+    "name": "学術誌論文の新規登録",
+    "source": "Crossref",
+    "url": "https://api.crossref.org/types/journal-article/works",
+    "license": "書誌メタデータの件数",
+    "method": "発行日と区別して初回登録日を集計します。"
   },
-  "C05": {
-    "name": "各国で読まれた記事",
-    "source": "Wikimedia Analytics",
-    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/",
-    "license": "Wikimedia集計データ",
-    "method": "前日UTCの国別上位Wikipedia記事。言語を限定せず、原題を使います。"
+  "W04": {
+    "name": "脆弱性情報の公開",
+    "source": "GitHub Advisory Database",
+    "url": "https://api.github.com/advisories",
+    "license": "CC BY 4.0",
+    "method": "GitHubが審査した公開アドバイザリの今週の件数。内容は配信しません。"
   },
-  "C06": {
-    "name": "出生数",
-    "source": "国連 UNdata",
-    "url": "https://data.un.org/Data.aspx?d=POP",
-    "license": "UNdata 利用条件",
-    "method": "同じ発生年の男女計のみ。完備した確定数と暫定数を含み、推計や登録年別の数は除きます。"
+  "W05": {
+    "name": "米国の食品リコール",
+    "source": "openFDA",
+    "url": "https://api.fda.gov/food/enforcement.json",
+    "license": "CC0",
+    "method": "最新の週報のイベントIDを重複除去しました。"
+  },
+  "W06": {
+    "name": "地磁気の乱れ",
+    "source": "NOAA SWPC",
+    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "license": "米国政府公開データ",
+    "method": "前日UTCの3時間ごとの推定Kp指数の最大値。8区間すべて揃った場合のみ。"
+  },
+  "W07": {
+    "name": "地球に接近した天体",
+    "source": "NASA/JPL CNEOS",
+    "url": "https://ssd-api.jpl.nasa.gov/cad.api",
+    "license": "JPL公開数値を独自集計",
+    "method": "直近7日分のJPL軌道計算。地心から0.05 au以内を通過した接近記録。時刻系はTDB。最短距離はkm換算。"
+  },
+  "W08": {
+    "name": "ユーロの参考レート",
+    "source": "欧州中央銀行 ECB",
+    "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "license": "ECB 出典明記・無償参照",
+    "method": "1ユーロ当たり円・米ドル。ECBの公表値、取引価格ではありません。"
+  },
+  "W09": {
+    "name": "ハワイの大気中CO2",
+    "source": "NOAA GML・Lanほか",
+    "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_daily_mlo.txt",
+    "license": "米国政府公開データ",
+    "method": "マウナロア観測所の日平均。品質確認前の暫定値。世界平均とは異なります。"
+  },
+  "W10": {
+    "name": "世界の生物観察記録",
+    "source": "GBIF.org",
+    "url": "https://api.gbif.org/v1/occurrence/search",
+    "license": "CC0分のみ",
+    "method": "先週の観察日、HUMAN_OBSERVATIONかつCC0の登録件数のみ。後日追加分で変わります。種数とは異なります。"
+  },
+  "W11": {
+    "name": "米国の活動中の火山",
+    "source": "USGS Volcano Hazards Program",
+    "url": "https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes",
+    "license": "米国政府公開データ",
+    "method": "取得時にUSGSが掲載する平常より活動水準の高い火山の数。噴火数や臨時の警報としては使えません。"
+  },
+  "W12": {
+    "name": "世界の気温偏差",
+    "source": "NOAA NCEI",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1",
+    "license": "米国政府公開データ",
+    "method": "陸海の月平均気温と1901〜2000年の同月平均との差。最新の公表月。Climate at a Glance."
   }
 }

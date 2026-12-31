@@ -11,7 +11,7 @@ Python 3.12 と requirements.txt を使います。ローカルでは python -m 
 - 初回公開に使う docs/info.json は実測の初期スナップショットです。日々の更新結果は Pages で公開します。リポジトリには日々のデータをコミットしません。
 - 各実行で公開済みの JSON と初期値を照合し、取得エラーを起こした項目は前回値と取得時刻を保持します。全取得失敗時は更新を止めます。
 - Cloudflare Radar のみ読み取り用の Actions シークレット CLOUDFLARE_RADAR_TOKEN が必要です。未設定なら W02・C03・C04 は欠測か前回値になります。トークンはファイルに書かないでください。
-- 天体の運動、日出没などの計算項目は、この配信の対象外です。
+- 16都市の日照可能時間はページとワールドで計算します。地球と太陽の距離や月齢などはワールド専用です。
 
 ## JSON schema 1
 
@@ -32,7 +32,13 @@ generated は掲示板の生成時刻（UTC）。items の各キーは sources.j
 
 - W02・C03・C04 は [Cloudflare Radar](https://radar.cloudflare.com/) の観測結果から件数と割合を集計。[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) に従い非商用利用に限定します。
 - W04 は [GitHub Advisory Database](https://github.com/advisories) の件数を集計。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-- [UNdata](https://data.un.org/Host.aspx?Content=UNdataUse) の人口動態表から同一年の出生数を抽出。登録年基準や推計値は除き、暫定数は注記しています。
+- [UNdata](https://data.un.org/Host.aspx?Content=UNdataUse) の人口動態表から同一年の出生数と死亡数をそれぞれ抽出。登録年基準や推計値は除き、暫定数は注記しています。
 - 気象庁、農林水産省、資源エネルギー庁、国税庁、警察庁・e-Stat、厚生労働省、消防庁の公表値を抜粋・再集計。個別の外国機関の資料や図表は掲載しません。季節の参照先は [気象庁の生物季節観測](https://www.data.jma.go.jp/sakura/data/)、[消防庁の搬送状況](https://www.fdma.go.jp/disaster/heatstroke/post3.html)、[厚生労働省の週報](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou01/houdou.html) です。
 - [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) と [Wikimedia Analytics](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) を使用。発売・公開本数は登録範囲に限られます。記事の閲覧順位は国別と言語版別を区別します。
 - USGS、Crossref、openFDA、青空文庫についてもリンク先の条件を確認してください。速報・掲載数は過去に遡って訂正されることがあります。
+
+- W02 は今週、C03 は今月に始まった障害をUTCで集計し、C04 は前日までの7日間の HTTP リクエストに占めるモバイル割合です。端末の所有率は示しません。
+- NOAA SWPC、[NOAA GML マウナロア](https://gml.noaa.gov/ccgg/trends/data.html)、[NOAA NCEI Climate at a Glance](https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series)、USGS Volcano Hazards Program の数値を抜粋・集計。暫定値や観測対象が限られるものを含みます。防災判断には使用できません。
+- NASA/JPL CNEOS の[地球接近記録](https://ssd-api.jpl.nasa.gov/doc/cad.html)は時刻系TDBで集計し、表示用に距離を換算しました。[GBIF.org](https://www.gbif.org/) は CC0 の人による観察記録の件数だけを集計します。
+- [ECB・欧州中央銀行](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)の参考レートを抜粋。無償で参照できます。
+- 総務省統計局の消費者物価指数・労働力調査・人口推計・家計調査、財務省貿易統計、日本政府観光局（JNTO）の訪日外客統計を抜粋・加工。気象庁発表の震源・震度情報を独自に集計しています。

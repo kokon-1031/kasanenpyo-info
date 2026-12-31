@@ -3,6 +3,7 @@
 !/build.py
 !/fetch.py
 !/sources_extra.py
+!/indicators.py
 !/test_feed.py
 !/requirements.txt
 !/README.md

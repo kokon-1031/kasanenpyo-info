@@ -102,16 +102,18 @@ def c05():
         time.sleep(.24)
     return comparisons(a,'',yesterday,yesterday,'day','閲覧国別・原題')
 
-def c01():
-    main=doc('C01')
+def c01():return city_temperature('C01', '1', '日最高気温')
+def c07():return city_temperature('C07', '2', '日最低気温')
+def city_temperature(key,e,what):
+    main=doc(key)
     frame=main.select_one('iframe#mapframe')['src']
-    url=urljoin(sources['C01']['url'],frame)
+    url=urljoin(sources[key]['url'],frame)
     params=parse_qs(urlparse(url).query)
-    check('日最高気温' in txt(main.select_one('select[name=e] option[value="1"]')))
-    params['e']=['1']
+    check(what in txt(main.select_one(f'select[name=e] option[value="{e}"]')))
+    params['e']=[e]
     label=dt.date(*[int(params[c][0]) for c in ('y','m','d')])
     check(0<=(today-label).days<=14)
-    page=doc('C01',url.split('?')[0]+'?'+urlencode(params,doseq=True))
+    page=doc(key,url.split('?')[0]+'?'+urlencode(params,doseq=True))
     readings={}
     for f in page.select('area[href][title]'):
         code=parse_qs(urlparse(f['href']).query).get('n',[''])[0]
@@ -120,17 +122,19 @@ def c01():
     codes='47662 72503 54511 03772 27612 07149 42182 62366 40437 47108 68368 98425 17064 83780 76679 94767'.split()
     values=[readings.get(k) for k in codes]
     check(len(readings)>250)
-    return comparisons(values,'℃',label,label,'day','気象庁・日最高気温',cities=True,zone='JMA',quality='観測',detail='空港観測を含む。欠測を0に置き換えません。')
+    return comparisons(values,'℃',label,label,'day','気象庁・'+what,cities=True,zone='JMA',quality='観測',detail='日本はJST、海外はUTC集計。空港の観測を含み、欠測は「—」。')
 
-def c06():
+def c06():return vital('C06',4,'出生')
+def c08():return vital('C08',6,'死亡')
+def vital(key,table,event):
     ids='392,840,156,826,643,250,356,818,682,410,710,608,792,76,484,36'
     keys=['Japan','United States of America','China','United Kingdom of Great Britain and Northern Ireland','Russian Federation','France','India','Egypt','Saudi Arabia','Republic of Korea','South Africa','Philippines','Türkiye','Brazil','Mexico','Australia']
     years=list(range(today.year-1,today.year-6,-1))
     series={y:[None]*16 for y in years}
     provisional={y:[] for y in years}
     for group in (years[:3],years[3:]):
-        query='tableCode:4;countryCode:'+ids+';refYear:'+','.join(map(str,group))+';areaCode:0;sexCode:0'
-        page=doc('C06',sources['C06']['url']+'&f='+quote(query))
+        query=f'tableCode:{table};countryCode:'+ids+';refYear:'+','.join(map(str,group))+';areaCode:0;sexCode:0'
+        page=doc(key,sources[key]['url']+'&f='+quote(query))
         for tr in page.select('tr'):
             cols=[txt(c) for c in tr.select(':scope > td')]
             if len(cols)<8 or cols[0] not in keys or cols[2:4]!=['Total','Both Sexes']:continue
@@ -143,7 +147,7 @@ def c06():
             if cols[5]=='Provisional figure':provisional[year].append(isos[index])
         if max(sum(v is not None for v in series[y]) for y in group)>=8:break
     year=next(y for y in years if sum(v is not None for v in series[y])>=8)
-    return comparisons(series[year],'人',year,year,'year','出生年別・男女計',zone='各国',quality='公表値',
+    return comparisons(series[year],'人',year,year,'year',event+'年別・男女計',zone='各国',quality='公表値',
                          detail='推計・登録年別を除外。'+('暫定 '+', '.join(provisional[year]) if provisional[year] else '確定'))
 
 def radar(key,path,query):
@@ -153,20 +157,24 @@ def radar(key,path,query):
     return d['result']
 def outages():
     items={}
+    month=today.replace(day=1)
+    first=min(week,month)
     for offset in range(0,2000,100):
-        d=radar('W02','annotations/outages',dict(limit=100,offset=offset,dateRange='7d',format='json'))
+        d=radar('W02','annotations/outages',dict(limit=100,offset=offset,dateStart=str(first)+'T00:00:00Z',dateEnd=iso(now),format='json'))
         entries=d['annotations']
         check(isinstance(entries,list))
         for a in entries:
-            if not str(week)<=a['startDate'][:10]<=str(today):continue
+            day=dt.date.fromisoformat(a['startDate'][:10])
+            if not first<=day<=today:continue
             ids=a['locations']
             check(isinstance(ids,list))
-            items[str(a.get('id') or (a['startDate'],ids,a.get('description','')))]=set(ids)
+            items[str(a.get('id') or (a['startDate'],ids,a.get('description','')))]=(day,set(ids))
         if len(entries)<100:break
     else:raise LookupError('Outage reporting truncated')
-    values=[sum(code in locations for locations in items.values()) for code in isos]
-    return {'W02':row(len(items),'件',week,today,note='Cloudflare Radar・今週開始分',quality='CC BY-NC 4.0'),
-            'C03':comparisons(values,'件',week,today,'week','Cloudflare Radar・今週開始分',quality='CC BY-NC 4.0')}
+    values=[sum(day>=month and code in locations for day,locations in items.values()) for code in isos]
+    this_week=sum(day>=week for day,_ in items.values())
+    return {'W02':row(this_week,'件',week,today,note='Cloudflare Radar・今週開始分',quality='CC BY-NC 4.0'),
+            'C03':comparisons(values,'件',month,today,'monthToDate','Cloudflare Radar・今月開始分',quality='CC BY-NC 4.0')}
 def c04():
     values=[]
     begin=today-dt.timedelta(days=7)
