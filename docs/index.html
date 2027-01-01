@@ -76,7 +76,7 @@ function draw([data,sources]){
  dlg.querySelector('button').addEventListener('click',()=>dlg.close())
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
  function indicator(parent,id,r,value,region=''){
-    let s=sources[id]
+    let s=r.provider==='XI'?sources.XI:sources[id]
     const {quality='',state}=r
     let prefix=relative(r)
     if(!r.from)prefix=({W02:'今週',C03:'今月',C04:'直近7日間'})[id]||'最新分'
@@ -85,6 +85,7 @@ function draw([data,sources]){
     else if(!prefix||prefix==='7日間')prefix=r.from+(r.to===r.from?'':'～'+r.to)
     if(state==='stale')prefix='前回 '+prefix
     let title=prefix+'の'+( {W01:'世界の地震 M4.5以上',W02:'ネット障害件数',J02:'野菜の値上がり（前週比）',T03:'Wikipediaの注目記事',C03:'ネット障害件数',C01:'最高気温',C07:'最低気温'}[id]||s.name)
+    if(r.provider==='XI')title=prefix+'のネット到達率低下（自動検知）'
     if(id==='J07'&&quality){
       title=prefix+'の'+quality.replace('熱中症・速報','熱中症の救急搬送')
       if(quality.startsWith('熱中症'))s={...s,source:'消防庁',url:'https://www.fdma.go.jp/disaster/heatstroke/post3.html'}
@@ -95,12 +96,14 @@ function draw([data,sources]){
       const terms=id==='T01'?['発売されるゲーム','発売済みのゲーム']:['公開される映画','公開済みの映画']
       title=prefix+terms[quality==='予定を含む'||!r.from?0:1]
     }
+    if(id==='XW')title=r.from+' の予報（現地）'
     const button=el(parent,'button',null,'tile')
     button.type='button'
     button.setAttribute('aria-haspopup','dialog')
-    const subtitle=short[id]||s.source
+    const subtitle=r.provider==='XI'?'IODA':short[id]||s.source
     el(button,'span',title,'metric')
     el(button,'strong',value,'value')
+    if((id==='W01'||id==='J14')&&r.note)el(button,'span',r.note,'metric')
     el(button,'small',subtitle,'source')
     if(region)button.setAttribute('aria-label',[region,title,value,subtitle].join('　'))
     if(id==='W01'&&r.bins?.some(x=>x>0)){
@@ -134,13 +137,25 @@ function draw([data,sources]){
     })
     return button
  }
- for(const [k,name,c] of [['W','世界','#69e1c5'],['J','日本','#ffcb83'],['T','文化と作品','#c6b4ff'],['C','16か国の比較','#8fcdff']]){
+ for(const [k,name,c] of [['W','世界','#69e1c5'],['J','日本','#ffcb83'],['T','個別','#c6b4ff'],['C','16か国の比較','#8fcdff']]){
    const sec=el(wall,'section'); sec.style.setProperty('--accent',c);sec.id=k;el(sec,'h2',name)
    const keys=Object.keys(data.items).filter(id=>id.startsWith(k))
+   const extra={W:[1,2,3,4,17,18],J:[5,6,7,8,9,10],T:[11,12,13,14,15,16],C:[]}
+   keys.push(...extra[k].map(i=>'X'+('0'+i).slice(-2)).filter(id=>data.more?.[id]))
    if(k==='C'){
+     if(data.more?.XW?.rows){
+       const weather=el(sec,'div',null,'grid')
+       const minute=Date.now()/60000
+       data.more.XW.rows.forEach((dates,i)=>{
+         const a=dates.find(d=>d[0]<=minute&&minute<d[1])
+         if(!a)return
+         const code=a[3],sky=code===0?'快晴':code<3?'晴れ':code===3?'曇り':code<50?'霧':code<60?'霧雨':code<70?'雨':code<80?'雪':code<85?'にわか雨':code<90?'にわか雪':'雷雨'
+         indicator(el(weather,'article'),'XW',{from:a[2],to:a[2],tz:'現地日付',period:'forecast',asof:data.more.XW.asof,state:data.more.XW.state,note:'相対湿度は日平均。現地での予報',detail:'降水確率 '+fmt(a[7])+'%　降水量 '+fmt(a[8])+'mm　最大風速 '+fmt(a[9])+'m/s'},data.cities[i]+'　'+sky+'　'+a[4]+' / '+a[5]+'℃　'+a[6]+'%',data.cities[i]+'　')
+       })
+     }
      const table=el(el(sec,'div',null,'tablewrap'),'table'),head=el(el(table,'thead'),'tr')
      const columns=['C01','C07','C02','C03','C04','C05','C06','C08']
-     const headNames=['代表都市\n最高気温 ℃','代表都市\n最低気温 ℃','昼の長さ\n時・分',(relative(data.items.C03)||'月間').replace('配信設定待ち','今月').replace('未取得','今月')+'のネット\n障害件数','ネット接続\nモバイル割合','Wikipediaの\n注目記事','出生数\n人','死亡数\n人']
+     const headNames=['観測値\n最高気温 ℃','観測値\n最低気温 ℃','昼の長さ\n時・分',(relative(data.items.C03)||'月間').replace('配信設定待ち','今月').replace('未取得','今月')+(data.items.C03.provider==='XI'?'の到達率\n低下検知':'のネット\n障害件数'),'ネット接続\nモバイル割合','Wikipediaの\n注目記事','出生数\n人','死亡数\n人']
      for(const h of ['国','代表都市'])el(head,'th',h)
      columns.forEach((id,i)=>{
        const th=el(head,'th',headNames[i]),r=data.items[id]
@@ -160,7 +175,8 @@ function draw([data,sources]){
          const unit=({C01:'℃',C07:'℃',C03:'件',C04:'%',C06:'人',C08:'人'})[id]||''
          const label=fmt(v)+(v!=null?unit:'')+(proviso?'*':'')
          const region=data.countries[i]+(['C01','C07','C02'].includes(id)?'・'+data.cities[i]:'')+'　'
-         const cell=indicator(el(tr,'td'),id,r,label,region)
+         const rec=id==='C05'&&r.editions?{...r,detail:r.editions[i]+'版 / 全言語の公開首位　'+(r.allEditions?.[i]||'—')}:r
+         const cell=indicator(el(tr,'td'),id,rec,label,region)
          if(id==='C04'&&v!=null)el(el(cell,'span',null,'meter'),'i').style.width=v+'%'
        }
      })
@@ -168,7 +184,7 @@ function draw([data,sources]){
    }
    const grid=el(sec,'div',null,'grid'); if(k==='C')grid.id='sources'
    for(const id of keys){
-     const r=data.items[id]
+     const r=data.items[id]||data.more[id]
      let value=fmt(r.v)+(r.unit||'')
      if(id==='T03'&&r.v!=null&&r.note)value=r.note+'　'+value
      if(r.error==='credentials'&&r.state==='missing')value='配信設定待ち'

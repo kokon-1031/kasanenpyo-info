@@ -4,6 +4,7 @@
 !/fetch.py
 !/sources_extra.py
 !/indicators.py
+!/observations.py
 !/test_feed.py
 !/requirements.txt
 !/README.md

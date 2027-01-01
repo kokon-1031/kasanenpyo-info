@@ -149,7 +149,7 @@ def j14():
     ranks='1 2 3 4 5- 5+ 6- 6+ 7'.split()
     events=[i for i in by_id.values() if (i.get('at') or '')[:10]==str(day) and i.get('maxi') in ranks]
     high=max(events,key=lambda e:ranks.index(e['maxi']),default=None)
-    note=('最大震度'+high['maxi'].replace('-','弱').replace('+','強')+'  '+high['anm']) if high else '対象情報なし'
+    note=('最大震度'+high['maxi'].replace('-','弱').replace('+','強')+'  '+high['anm']+('  M'+str(high['mag']) if high.get('mag') not in (None,'','不明') else '')) if high else '対象情報なし'
     return row(len(events),'回',day,kind='day',zone='JST',note=note,quality='速報',detail='気象庁 震源・震度情報から作成')
 
 def t06():

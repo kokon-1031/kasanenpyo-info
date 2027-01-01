@@ -32,7 +32,7 @@
     "source": "Wikimedia Analytics",
     "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/",
     "license": "Wikimedia集計データ",
-    "method": "前日UTCの国別上位Wikipedia記事。言語を限定せず、原題を使います。"
+    "method": "閲覧国ごとに選んだ言語版の通常記事。全言語首位・版・集計日を併記。閲覧回数を基にした公開ランキングで、話題性や人数の指標ではありません。国別非公表は欠測。"
   },
   "C06": {
     "name": "出生数",
@@ -264,5 +264,152 @@
     "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1",
     "license": "米国政府公開データ",
     "method": "陸海の月平均気温と1901〜2000年の同月平均との差。最新の公表月。Climate at a Glance."
+  },
+  "X01": {
+    "name": "世界人口",
+    "source": "World Bank / WDI",
+    "license": "CC BY 4.0・公表値を加工",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL",
+    "method": "世界の推計人口。値のある最新統計年。指標 SP.POP.TOTL"
+  },
+  "X02": {
+    "name": "ネット利用率",
+    "source": "World Bank / WDI",
+    "license": "CC BY 4.0・公表値を加工",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/IT.NET.USER.ZS",
+    "method": "世界人口に占めるインターネット利用者の割合（ITU）。値のある最新統計年。指標 IT.NET.USER.ZS"
+  },
+  "X03": {
+    "name": "1米ドルの参考額",
+    "source": "欧州中央銀行",
+    "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "license": "ECB 出典明記・無償参照",
+    "method": "1ユーロあたりの日本円を同日の 米ドル の値で割って集計。公表日ベース。"
+  },
+  "X04": {
+    "name": "1英ポンドの参考額",
+    "source": "欧州中央銀行",
+    "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "license": "ECB 出典明記・無償参照",
+    "method": "1ユーロあたりの日本円を同日の 英ポンド の値で割って集計。公表日ベース。"
+  },
+  "X05": {
+    "name": "最大1時間雨量",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "直前1時間の降水量。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X06": {
+    "name": "最大風速",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "10分間平均風速。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X07": {
+    "name": "最大24時間雨量",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "直前24時間の降水量。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X08": {
+    "name": "降水を観測",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "直前1時間に0.5 mm以上の降水。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X09": {
+    "name": "氷点下の観測点",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "気温が0℃未満。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X10": {
+    "name": "東京の気温・湿度",
+    "source": "気象庁 アメダス",
+    "url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
+    "license": "気象庁ホームページを加工",
+    "method": "東京の気温と相対湿度。更新時点の全国の観測点から集計。最大値は同率の場合に一地点を掲載。"
+  },
+  "X11": {
+    "name": "太陽風の速さ",
+    "source": "NOAA SWPC",
+    "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json",
+    "license": "公開観測値を加工",
+    "method": "地球の太陽側の観測衛星による最新の陽子の流速。"
+  },
+  "X12": {
+    "name": "太陽黒点数",
+    "source": "NOAA SWPC",
+    "url": "https://services.swpc.noaa.gov/json/solar-cycle/sunspots.json",
+    "license": "公開観測値を加工",
+    "method": "直近の掲載月の黒点相対数。黒点群と黒点から得られる活動指数。"
+  },
+  "X13": {
+    "name": "太陽電波強度",
+    "source": "NOAA SWPC",
+    "url": "https://services.swpc.noaa.gov/json/f107_cm_flux.json",
+    "license": "公開観測値を加工",
+    "method": "波長10.7cmで観測した太陽の電波強度。"
+  },
+  "X14": {
+    "name": "太陽フレア",
+    "source": "NOAA SWPC",
+    "url": "https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json",
+    "license": "公開観測値を加工",
+    "method": "GOESで前日UTCに開始を観測した太陽フレア。最大のX線等級は詳細に表示。"
+  },
+  "X15": {
+    "name": "火球のエネルギー",
+    "source": "NASA / JPL CNEOS",
+    "url": "https://ssd-api.jpl.nasa.gov/fireball.api",
+    "license": "米政府センサー観測値から集計",
+    "method": "Fireball Data API。公表されている最新の大気突入事象。1 kt はTNT千トン相当。"
+  },
+  "X16": {
+    "name": "日本語版の総閲覧数",
+    "source": "Wikimedia Analytics",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/ja.wikipedia/all-access/user/daily/",
+    "license": "Wikimedia 集計データ",
+    "method": "全世界からの日本語版の閲覧。ユーザー区分。自動化された閲覧が混じる可能性があります。"
+  },
+  "XW": {
+    "name": "今日の天気",
+    "source": "Open-Meteo",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license": "CC BY 4.0・予報を加工",
+    "method": "代表都市の現地暦日。天気は日内を代表するWMOコード、最高・最低は地上2mの気温、湿度は日平均。降水確率は日最大。"
+  },
+  "XH": {
+    "name": "日本の次の祝日・休日",
+    "source": "内閣府",
+    "url": "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+    "license": "国民の祝日・休日一覧を加工",
+    "method": "公表済みの国民の祝日・休日から、今日を含めて最初の日を表示。"
+  },
+  "XI": {
+    "name": "ネット到達率の低下",
+    "source": "Georgia Tech IODA",
+    "url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events",
+    "license": "IODA 公開集計を加工",
+    "method": "Radarが使えない場合のみ、国単位の到達性低下の検知（Active Probing）を国と開始時刻で集計。障害原因・利用者数は未確定。"
+  },
+  "X17": {
+    "name": "再エネの発電割合",
+    "source": "World Bank / WDI",
+    "license": "CC BY 4.0・公表値を加工",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/EG.ELC.RNEW.ZS",
+    "method": "世界の総発電量のうち再生可能エネルギーを利用した発電の割合（IEA）。値のある最新統計年。指標 EG.ELC.RNEW.ZS"
+  },
+  "X18": {
+    "name": "世界の平均寿命",
+    "source": "World Bank / WDI",
+    "license": "CC BY 4.0・公表値を加工",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.LE00.IN",
+    "method": "世界の出生時平均余命、男女計。値のある最新統計年。指標 SP.DYN.LE00.IN"
   }
 }

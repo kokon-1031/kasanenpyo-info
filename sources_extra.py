@@ -101,12 +101,22 @@ def t03():
     title,r=wikirecord('T03','')
     return row(limited(r['views'],1,1e9),'閲覧',yesterday,note=title,kind='day',detail='日本語版・世界からのアクセス')
 def c05():
-    a=[]
-    for code in isos:
-        try:a.append(wikirecord('C05',code+'/all-access/',code)[0])
-        except (requests.RequestException,KeyError,IndexError,ValueError,LookupError):a.append(None)
-        time.sleep(.24)
-    return comparisons(a,'',yesterday,yesterday,'day','閲覧国別・原題')
+    # A geographic top list is not a ranking of the country's language edition.
+    a=[]; languages='ja en zh en ru fr hi ar ar ko en en tr pt es en'.split()
+    all_editions=[]; ranks=[]
+    for i,code in enumerate(isos):
+        result=None; top=None; rank=None
+        try:
+            d=obj('C05',sources['C05']['url']+code+f'/all-access/{yesterday:%Y/%m/%d}')['items'][0]
+            check(d['country']==code and d['access']=='all-access' and dt.date(int(d['year']),int(d['month']),int(d['day']))==yesterday)
+            title,r=article(d['articles'])
+            top=r['project'].split('.')[0]+'版  '+title
+            result,match=article(x for x in d['articles'] if x.get('project')==languages[i]+'.wikipedia')
+            rank=int(match['rank'])
+        except (requests.RequestException,KeyError,IndexError,ValueError,LookupError):pass
+        a.append(result);all_editions.append(top);ranks.append(rank)
+        time.sleep(.25)
+    return comparisons(a,'',yesterday,yesterday,'day','国内からの閲覧・指定言語版')|{'editions':languages,'allEditions':all_editions,'ranks':ranks}
 
 def c01():return city_temperature('C01', '1', '日最高気温')
 def c07():return city_temperature('C07', '2', '日最低気温')
@@ -170,6 +180,7 @@ def outages():
         entries=d['annotations']
         check(isinstance(entries,list))
         for a in entries:
+            if a.get('eventType','OUTAGE')!='OUTAGE': continue
             day=dt.date.fromisoformat(a['startDate'][:10])
             if not first<=day<=today:continue
             ids=a['locations']

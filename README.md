@@ -7,11 +7,11 @@
 ## 集計
 Python 3.12 と requirements.txt を使います。ローカルでは python -m unittest の後に python build.py を実行します。手動更新は GitHub Actions の「Build and publish the information board」から行えます。定期処理は毎日 05:23 UTC を予定しています。GitHub 側の混雑で実行が遅れたり、長期間リポジトリに活動がないとスケジュールが停止する場合があります。
 
-- 各項目には対象期間と内容、値、出典の順に表示します。比較表の数値を含め、項目を押すと集計方法と元資料が開きます。地震の色帯は規模別の構成比で、0件の区分は省きます。
+- 各項目は対象期間と内容、値、出典の順に表示します。比較表の数値を含め、項目を押すと集計方法と元資料が開きます。地震の色帯は規模別の構成比で、0件の区分は省きます。
 - 週は月曜開始。期間は各資料の tz に従います。取得日と公表日、集計対象期間を区別します。
 - 初回公開に使う docs/info.json は実測の初期スナップショットです。日々の更新結果は Pages で公開します。リポジトリには日々のデータをコミットしません。
 - 各実行で公開済みの JSON と初期値を照合し、取得エラーを起こした項目は前回値と取得時刻を保持します。全取得失敗時は更新を止めます。
-- Cloudflare Radar のみ読み取り用の Actions シークレット CLOUDFLARE_RADAR_TOKEN が必要です。未設定なら W02・C03・C04 は欠測か前回値になります。トークンはファイルに書かないでください。
+- Cloudflare Radar のみ読み取り用の Actions シークレット CLOUDFLARE_RADAR_TOKEN が必要です。W02・C03 は Radar に接続できないときだけ、Georgia Tech IODA の国単位の到達性低下の検知数に切り替えます。C04 は欠測か前回値になります。トークンはファイルに書かないでください。
 - 16都市の日照可能時間はページとワールドで計算します。地球と太陽の距離や月齢などはワールド専用です。
 
 ## JSON schema 1
@@ -43,3 +43,13 @@ generated は掲示板の生成時刻（UTC）。items の各キーは sources.j
 - NASA/JPL CNEOS の[地球接近記録](https://ssd-api.jpl.nasa.gov/doc/cad.html)は時刻系TDBで集計し、表示用に距離を換算しました。[GBIF.org](https://www.gbif.org/) は CC0 の人による観察記録の件数だけを集計します。
 - [ECB・欧州中央銀行](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)の参考レートを抜粋。無償で参照できます。
 - 総務省統計局の消費者物価指数・労働力調査・人口推計・家計調査、財務省貿易統計、日本政府観光局（JNTO）の訪日外客統計を抜粋・加工。気象庁発表の震源・震度情報を独自に集計しています。
+
+## 拡張データと出典
+
+既存の37項目と互換性を保ち、more に追加の集計値18項目と都市予報、祝日を収録。各記事を選択すると期間と出典が表示されます。
+
+- [Open-Meteo](https://open-meteo.com/) の日別予報を[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)に基づき抽出、丸め、天気を日本語化。各都市の暦日と UTC 分単位の開始・終了を収録し、夏時間にも対応します。実測の過去記録 C01、C07 は別に残しています。
+- [Wikimedia Analytics](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) の閲覧国別順位から国ごとに指定した言語版の通常記事を選択。全言語で先頭の通常記事と版も併記します。国別の公表対象外は空欄です。ページビューを話題性や人数には換算しません。
+- [Georgia Tech IODA](https://ioda.inetintel.cc.gatech.edu/) の国単位の Active Probing の検知を国・開始時刻で集計する場合は provider が XI になります。Radar の障害と定義が異なるため合算しません。通信の判定や防災には使えません。
+- [World Bank WDI](https://data.worldbank.org/) の世界人口、ITU インターネット利用率、再エネ発電割合、出生時平均余命を最新の公表統計年とともに表示（CC BY 4.0）。[気象庁](https://www.jma.go.jp/bosai/amedas/)アメダスを加工し、[内閣府](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)の祝日・休日一覧を抜粋。
+- [NOAA SWPC](https://www.swpc.noaa.gov/) の太陽風、黒点数、電波強度、フレア、[NASA JPL](https://ssd-api.jpl.nasa.gov/doc/fireball.html) の火球エネルギーを抜粋・集計。月や日をまたぐ値は取得日と観測日を区別します。
