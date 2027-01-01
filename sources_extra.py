@@ -174,13 +174,14 @@ def radar(key,path,query):
 def outages():
     items={}
     month=today.replace(day=1)
-    first=min(week,month)
+    recent=today-dt.timedelta(days=27)
+    first=min(week,month,recent)
     for offset in range(0,2000,100):
         d=radar('W02','annotations/outages',dict(limit=100,offset=offset,dateStart=str(first)+'T00:00:00Z',dateEnd=iso(now),format='json'))
         entries=d['annotations']
         check(isinstance(entries,list))
         for a in entries:
-            if a.get('eventType','OUTAGE')!='OUTAGE': continue
+            if str(a.get('eventType','OUTAGE')).upper()!='OUTAGE': continue
             day=dt.date.fromisoformat(a['startDate'][:10])
             if not first<=day<=today:continue
             ids=a['locations']
@@ -190,7 +191,11 @@ def outages():
     else:raise LookupError('Outage reporting truncated')
     values=[sum(day>=month and code in locations for day,locations in items.values()) for code in isos]
     this_week=sum(day>=week for day,_ in items.values())
-    return {'W02':row(this_week,'件',week,today,note='Cloudflare Radar・今週開始分',quality='CC BY-NC 4.0'),
+    month_count=sum(day>=month for day,_ in items.values())
+    span=sum(day>=recent for day,_ in items.values())
+    latest=max((str(day) for day,_ in items.values() if day>=recent),default='記録なし')
+    detail=f'過去28暦日 {span}件　直近の開始日 {latest}。今月は世界で{month_count}件。期間はUTC、開始日を基準に重複を除外。'
+    return {'W02':row(this_week,'件',week,today,note='直近28日  '+str(span)+'件',quality='CC BY-NC 4.0',detail=detail)|{'observed28d':span},
             'C03':comparisons(values,'件',month,today,'monthToDate','Cloudflare Radar・今月開始分',quality='CC BY-NC 4.0')}
 def c04():
     values=[]
